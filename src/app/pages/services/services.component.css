@@ -1,0 +1,83 @@
+.page {
+  padding-top: 0rem;
+}
+
+.services-container {
+  margin: 0 auto;
+  background-color: transparent;
+}
+
+.services-container h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+  font-weight: 900;
+}
+
+.services-sections {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.service-section {
+  padding: 1.5rem;
+  background: #00000073;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.service-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+.service-section p {
+  line-height: 1.5;
+  margin: 0.5rem 0;
+  color: #ccccdf;
+}
+
+.service-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.service-section li {
+  padding: 0.5rem 0;
+  line-height: 1.6;
+  color: #ccccdf;
+}
+
+.service-section li:before {
+  content: "✓ ";
+  color: var(--accent-gold);
+  font-weight: bold;
+  margin-right: 0.5rem;
+}
+
+.service-section:hover {
+  border-color: var(--accent-gold);
+  box-shadow: 0 8px 20px rgba(251, 191, 36, 0.1);
+}
+.sectioncmn
+{
+    color: #ccccdf;
+}
+@media (max-width: 800px) {
+  .services-container h1 {
+    font-size: 2rem;
+  }
+
+  .services-sections {
+    grid-template-columns: 1fr;
+  }
+
+  .service-section {
+    padding: 1rem;
+  }
+}

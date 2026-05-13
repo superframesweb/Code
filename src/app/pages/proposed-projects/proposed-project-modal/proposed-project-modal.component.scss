@@ -1,0 +1,302 @@
+// ============ MODAL BACKDROP ============
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0);
+  z-index: 998;
+  transition: background-color 0.3s ease;
+  pointer-events: none;
+
+  &.active {
+    background: rgba(0, 0, 0, 0.85);
+    pointer-events: auto;
+    backdrop-filter: blur(4px);
+  }
+}
+
+// ============ MODAL CONTAINER ============
+.modal-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  background: #0a0e1a;
+  transform: translateY(100vh);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  &.active {
+    transform: translateY(0);
+  }
+
+  // Smooth scrolling
+  scroll-behavior: smooth;
+}
+
+// ============ MODAL HEADER ============
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #0f172a 0%, #1a1f35 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  gap: 1rem;
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+  }
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #eef2ff;
+  letter-spacing: 0.01em;
+  flex-grow: 1;
+
+  @media (max-width: 768px) {
+    font-size: 1.2rem;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 1rem;
+  }
+}
+
+// ============ CLOSE BUTTON ============
+.close-button {
+  background: rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  color: #d4af37;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  font-size: 2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover,
+  &:focus {
+    background: #d4af37;
+    color: #0a0e1a;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:focus {
+    outline: 2px solid #d4af37;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 480px) {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+  }
+}
+
+// ============ VIDEO WRAPPER ============
+.video-wrapper {
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 768px) {
+    aspect-ratio: auto;
+    height: 400px;
+  }
+
+  @media (max-width: 480px) {
+    height: 250px;
+  }
+}
+
+// ============ VIDEO PLAYER ============
+.video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+
+  // Custom video player styles
+  &::-webkit-media-controls-panel {
+    background: rgba(0, 0, 0, 0.8);
+  }
+
+  &::-webkit-media-controls-play-button {
+    background: #d4af37;
+    border-radius: 4px;
+  }
+
+  &::-webkit-media-controls-timeline {
+    background: rgba(212, 175, 55, 0.3);
+  }
+
+  &::-webkit-media-slider-thumb {
+    background: #d4af37;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+  }
+}
+
+// ============ MODAL INFO SECTION ============
+.modal-info {
+  flex-grow: 1;
+  padding: 2rem;
+  background: #0a0e1a;
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+
+  @media (max-width: 768px) {
+    padding: 1.5rem;
+  }
+
+  @media (max-width: 480px) {
+    padding: 1rem;
+  }
+}
+
+// ============ INFO GRID ============
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+// ============ INFO BLOCK ============
+.info-block {
+  padding: 1rem;
+  background: rgba(212, 175, 55, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: rgba(212, 175, 55, 0.3);
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  p {
+    margin: 0;
+    color: rgba(238, 242, 255, 0.85);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 480px) {
+    padding: 0.75rem;
+
+    h3 {
+      font-size: 0.8rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// ============ SYNOPSIS SECTION ============
+.synopsis-section {
+  padding: 1.5rem;
+  background: rgba(212, 175, 55, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 8px;
+
+  h3 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #eef2ff;
+    letter-spacing: 0.01em;
+  }
+
+  @media (max-width: 480px) {
+    padding: 1rem;
+
+    h3 {
+      font-size: 1rem;
+    }
+  }
+}
+
+.full-synopsis {
+  margin: 0;
+  color: rgba(238, 242, 255, 0.8);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  letter-spacing: 0.003em;
+
+  @media (max-width: 480px) {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+// ============ SCROLLBAR STYLING ============
+.modal-container {
+  scrollbar-color: rgba(212, 175, 55, 0.4) transparent;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.4);
+    border-radius: 4px;
+
+    &:hover {
+      background: rgba(212, 175, 55, 0.6);
+    }
+  }
+}

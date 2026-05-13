@@ -1,0 +1,38 @@
+<div class="page">
+  <div class="page-inner">
+    <div class="pageContainer">
+      <div class="layout-container">
+        <section class="home-card intro sectioncmn" @fadeIn>
+          <div class="headertxt"> Super Frames Entertainments</div>
+          <p>
+            A creative production house dedicated
+            to producing compelling films, web series, and digital content for
+            cinema and OTT platforms. Our goal is to tell powerful stories that
+            inspire and connect audiences.
+          </p>
+         
+        </section>
+         <section class="home-card poster" @fadeIn>
+           <iframe
+            width="100%"
+            height="450"
+            [src]="videoUrl"
+            title="YouTube video"
+            frameborder="0"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+            "
+            allowfullscreen
+          >
+          </iframe>
+          <!-- <app-movie-poster-slider></app-movie-poster-slider> -->
+        </section> 
+      </div>
+    </div>
+  </div>
+</div>

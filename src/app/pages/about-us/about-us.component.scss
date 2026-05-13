@@ -1,0 +1,167 @@
+.page{
+  padding-top: 0rem;
+}
+.about-container {
+  margin: 0 auto;
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    font-weight: 900;
+  }
+
+  .intro {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    color: var(--text-muted);
+  }
+}
+
+.card {
+  background-color:transparent;//#00000073;// var(--bg-card) !important;
+  //border: 1px solid var(--border-gold);
+}
+
+.about-sections {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+
+
+  .section {
+    padding: 1.5rem;
+    //border-left: 4px solid var(--accent-gold);
+    background: #00000073;//#dbdde2;//var(--bg-card);
+    //border: 1px solid var(--border-gold);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    p {
+      //color: var(--text-muted);
+      //line-height: 1.8;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        padding: 0.5rem 0;
+       // color: var(--text-muted);
+        line-height: 1.6;
+
+        &:before {
+          content: "✓ ";
+          color: var(--accent-gold);
+          font-weight: bold;
+          margin-right: 0.5rem;
+        }
+      }
+    }
+
+    /* team member cards inside our team section */
+    .team-members {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1rem;
+
+      .member {
+        flex: 1 1 240px;
+        display: flex;
+        gap: 1rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border-gold);
+        border-radius: 8px;
+        padding: 1rem;
+        box-shadow: 0 4px 8px rgba(251, 191, 36, 0.1);
+        transition: all 0.3s ease;
+        //color: var(--text-muted);
+        color: #d9dee9;
+
+        img {
+          flex-shrink: 0;
+          width: 100px;
+          height: 100px;
+         // border-radius: 50%;
+          object-fit: contain;
+          border: 2px solid var(--accent-gold);
+          //--image quality changed for pixel art style --
+          // image-rendering: -webkit-optimize-contrast;
+          // image-rendering: crisp-edges;
+          // filter: brightness(1.05) contrast(1.1);
+          //-till here we can delete later if we want to go with normal images
+        }
+
+        .info {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+
+          h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            font-weight: 700;
+          }
+
+          h4 {
+            margin: 0.25rem 0 0 0;
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+          }
+
+          .desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+          }
+        }
+      }
+
+      .member:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent-gold);
+        box-shadow: 0 12px 24px rgba(251, 191, 36, 0.15);
+      }
+    }
+  }
+
+  .section:hover {
+    border-color: var(--accent-gold);
+    box-shadow: 0 8px 20px rgba(251, 191, 36, 0.1);
+    //background-color: #fff;
+  }
+
+  .full-width {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 800px) {
+  .about-container h1 {
+    font-size: 2rem;
+  }
+
+  .about-sections {
+    grid-template-columns: 1fr;
+  }
+
+  .about-sections .section {
+    padding: 1rem;
+  }
+}

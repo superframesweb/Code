@@ -1,0 +1,382 @@
+/* movie-poster-slider.component.scss */
+
+:host {
+  --film-hole: #e8e8e8;
+  --primary-accent: #fbbf24; /* Amber-400 */
+  --primary-light: #fcd34d; /* Amber-300 */
+  --bg-dark: #050505;
+  --bg-card: #0f0f0f;
+  --bg-elevated: #1a1a1a;
+  --border-light: rgba(255, 255, 255, 0.08);
+  --text-primary: #f5f5f5;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 25px 60px rgba(0, 0, 0, 0.6);
+}
+
+.movie-poster-slider {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--bg-dark) 0%, #0a0a0a 100%);
+  position: relative;
+  overflow: hidden;
+
+}
+
+/* ============================================
+   HERO CAROUSEL SECTION
+   ============================================ */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  background: linear-gradient(135deg, var(--bg-dark) 0%, #0d0d0d 100%);
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  @media (min-width: 768px) {
+    height: 680px;
+  }
+
+  @media (min-width: 1024px) {
+    height: 680px;
+  }
+
+  .slides {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+    transition: transform 700ms cubic-bezier(0.25, 0.1, 0.25, 1);
+
+    .slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      cursor: pointer;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+    }
+  }
+
+  /* Navigation buttons */
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0.5;
+    z-index: 20;
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-md);
+
+    &:hover {
+      opacity: 1;
+      background: linear-gradient(135deg, var(--primary-accent) 0%, var(--primary-light) 100%);
+      border-color: var(--primary-light);
+      transform: translateY(-50%) scale(1.12);
+      box-shadow: 0 0 25px rgba(251, 191, 36, 0.4), var(--shadow-lg);
+    }
+
+    &:active {
+      transform: translateY(-50%) scale(0.92);
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--primary-accent);
+      outline-offset: 3px;
+    }
+  }
+
+  .nav-btn:first-of-type {
+    left: 24px;
+  }
+
+  .nav-btn:last-of-type {
+    right: 24px;
+  }
+
+  /* Dot indicators */
+  .dot-indicators {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 12px 20px;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: all 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.6);
+        transform: scale(1.15);
+      }
+
+      &.active {
+        background: var(--primary-accent);
+        width: 28px;
+        border-radius: 50px;
+        border-color: var(--primary-light);
+        box-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--primary-accent);
+        outline-offset: 2px;
+      }
+    }
+  }
+}
+.cont-overly{
+   padding-left: 2rem;
+   padding-top: 2rem;}
+   .film-thumb{
+    padding: 1.6rem 0rem 1.6rem 0rem;
+   }
+
+/* ============================================
+   FILM REEL STRIP
+   ============================================ */
+.film-reel {
+    display: flex;
+    justify-self: flex-end;
+    align-self: flex-end;
+    bottom: 2rem;
+   }
+.film-reel {
+  /* subtle film-grain overlay confined to the reel area */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;    
+    background-image: 
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(251, 191, 36, 0.02) 0%, transparent 100%);
+    background-size: 4px 4px, 100% 100%;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    opacity: 0.6;
+    z-index: 1;
+  }
+  /* positioned absolute inside hero (right-bottom) */
+  position: absolute;
+  background: linear-gradient(to bottom, var(--bg-elevated) 0%, var(--bg-dark) 100%);
+  /* small bar inside hero; width 25% */
+  width: 25%;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+
+  .film-strip {
+    display: flex;
+    /* comfortable spacing between thumbnails */
+    gap: 16px;
+    overflow-x: auto;
+    padding: 0 24px 0;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Sprocket holes animation */
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 26px,
+        var(--film-hole) 26px,
+        var(--film-hole) 34px,
+        transparent 34px
+      );
+      background-size: 60px 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    &::before {
+      top: 6px;
+    }
+
+    &::after {
+      bottom: 6px;
+    }
+
+    @media (max-width: 768px) {
+      /* comfortable spacing on phones too */
+      gap: 12px;
+      padding: 0 12px 0;
+    }
+  }
+
+  /* film-strip should fill container height */
+  .film-strip {
+    height: 100%;
+    align-items: center;
+  }
+
+  .film-thumb {
+    /* smaller thumbnails so at least 4 visible */
+    flex: 0 0 60px;
+    height: 100%;
+    cursor: pointer;
+    transition: all 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+
+    .poster-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent);
+      height: 100%;
+
+      img {
+        width: auto;
+        height: 100%;
+        aspect-ratio: 2/3;
+        object-fit: cover;
+        transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+        display: block;
+      }
+
+      /* Rating badge */
+      .rating-badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.6));
+        color: var(--primary-accent);
+        font-size: 11px;
+        font-weight: 700;
+        font-family: 'Courier New', monospace;
+        padding: 4px 8px;
+        border-radius: 4px;
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(251, 191, 36, 0.3);
+      }
+    }
+
+    &.active {
+      /* reduced scale so active thumb doesn't overflow */
+      transform: scale(1.1);
+      filter: brightness(1.2) drop-shadow(0 0 20px rgba(251, 191, 36, 0.6));
+
+      .poster-container {
+        box-shadow: 0 0 0 3px var(--primary-accent), var(--shadow-lg), inset 0 0 20px rgba(251, 191, 36, 0.1);
+        border-color: var(--primary-accent);
+
+        img {
+          transform: scale(1.02);
+        }
+      }
+    }
+
+    &:hover:not(.active) {
+      transform: scale(1.1);
+
+      .poster-container {
+        box-shadow: var(--shadow-lg);
+        border-color: rgba(255, 255, 255, 0.15);
+
+        img {
+          transform: scale(1.06);
+        }
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-accent);
+      outline-offset: 4px;
+    }
+  }
+}
+
+
+
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+@media (max-width: 768px) {
+  .film-reel {
+    width: 80%;
+  }
+
+  .hero {
+    height: 480px;
+
+    .nav-btn {
+      width: 44px;
+      height: 44px;
+      font-size: 1.25rem;
+    }
+
+    .nav-btn:first-of-type {
+      left: 12px;
+    }
+
+    .nav-btn:last-of-type {
+      right: 12px;
+    }
+  }
+
+  .film-reel {
+    /* smaller on mobile too */
+    padding: 16px 0;
+  }
+  .film-thumb{
+    padding: 1.25em 0rem 1.25rem 0rem;
+   }
+}

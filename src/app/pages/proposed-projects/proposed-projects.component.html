@@ -1,0 +1,110 @@
+<app-project-nav></app-project-nav>
+
+<!-- Hero Banner Section -->
+<section class="hero-banner">
+  <div class="hero-content">
+    <h1 class="hero-title">Proposed Projects</h1>
+    <p class="hero-tagline">Cinematic visions awaiting their moment to shine</p>
+  </div>
+  <div class="hero-accent"></div>
+</section>
+
+<!-- Loading State -->
+<div *ngIf="isLoading()" class="loading-container">
+  <div class="loading-spinner"></div>
+  <p>Loading projects...</p>
+</div>
+
+<!-- Projects Grid -->
+<section class="projects-section" *ngIf="!isLoading()">
+  <div class="projects-grid">
+    <!-- Project Card -->
+    <article
+      *ngFor="let project of projects()"
+      class="project-card"
+      (click)="openModal(project)"
+      [attr.aria-label]="'Watch trailer for ' + project.title"
+      role="button"
+      tabindex="0"
+      (keydown.enter)="openModal(project)"
+      (keydown.space)="$event.preventDefault(); openModal(project)"
+    >
+      <!-- Poster Container with Play Overlay -->
+      <div class="poster-container">
+        <img
+          [src]="project.posterUrl"
+          [alt]="project.title + ' - ' + project.director"
+          class="poster-image"
+          loading="lazy"
+        />
+        <div class="overlay">
+          <div class="play-button" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              width="64"
+              height="64"
+            >
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </div>
+          <p class="duration">{{ project.trailerDuration }}</p>
+        </div>
+      </div>
+
+      <!-- Card Content -->
+      <div class="card-content">
+        <h3 class="project-title">{{ project.title }}</h3>
+
+        <!-- Synopsis -->
+        <p class="synopsis">{{ project.synopsis }}</p>
+
+        <!-- Key Info Grid -->
+        <div class="key-info">
+          <div class="info-item">
+            <span class="label">Director</span>
+            <span class="value">{{ project.director }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Cast</span>
+            <span class="value">{{ project.leadCast }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Genre</span>
+            <span class="value">{{ project.genre.join(', ') }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Release</span>
+            <span class="value">{{ project.proposedRelease }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Budget</span>
+            <span class="value">{{ project.budgetRange }}</span>
+          </div>
+        </div>
+
+        <!-- CTA Button -->
+        <button
+          class="watch-button"
+          [attr.aria-label]="'Watch ' + project.title + ' trailer'"
+        >
+          <span class="play-icon">▶</span>
+          Watch Trailer
+        </button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="isEmpty()" class="empty-state">
+    <p>No proposed projects available at this time.</p>
+  </div>
+</section>
+
+<!-- Modal Component -->
+<app-proposed-project-modal
+  *ngIf="selectedProject()"
+  [project]="selectedProject()"
+  [isOpen]="showModal()"
+  (closeModal)="closeModal()"
+></app-proposed-project-modal>

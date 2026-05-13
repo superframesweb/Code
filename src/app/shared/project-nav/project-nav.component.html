@@ -1,0 +1,11 @@
+<nav *ngIf="hasAny()" class="project-nav">
+  <a *ngIf="has('film-details')" routerLink="/film-details" routerLinkActive="active" class="nav-link">
+    <i class="bi bi-camera-reels"></i><span>Films</span>
+  </a>
+  <a *ngIf="has('script-details')" routerLink="/script-details" routerLinkActive="active" class="nav-link">
+    <i class="bi bi-file-earmark-text"></i><span>Scripts</span>
+  </a>
+  <a *ngIf="has('proposed-projects')" routerLink="/proposed-projects" routerLinkActive="active" class="nav-link">
+    <i class="bi bi-film"></i><span>Proposed</span>
+  </a>
+</nav>

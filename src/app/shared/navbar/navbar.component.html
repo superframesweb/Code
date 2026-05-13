@@ -1,0 +1,20 @@
+<button class="nav-toggle" (click)="toggle()" aria-label="Toggle menu" hoverScale>☰</button>
+
+<nav class="nav-links" [@slideIn]="open() ? 'open' : 'closed'" [class.open]="open()">
+  <div class="nav-left "><div class="brand"><img [src]="appConfig.appIconPath" alt="Super Frames Logo" class="logicon">
+    <div class="brand-text">
+      <div class="main-header">Super Frames </div>
+      <div class="sub-header">Stories Beyond Frames</div>
+    </div>
+  </div> </div>
+  <ul class="nav-list"> 
+    <!-- <li *ngIf="isAdmin()"><a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" class="ico bi bi-person-gear" (click)="close()" hoverScale> Admin</a></li>   -->
+    <li><a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" class="ico bi bi-house"  (click)="close()" hoverScale>&nbsp; Home</a></li>    
+    <!-- Projects moved to Home page -->
+   <!-- <li><a routerLink="/vision" routerLinkActive="active" class="ico bi bi-binoculars" (click)="close()" hoverScale>&nbsp; Vision</a></li>
+    <li *ngIf="has('proposed-projects')"><a routerLink="/proposed-projects" routerLinkActive="active" class="ico bi bi-film" (click)="close()" hoverScale>&nbsp; Proposed Projects</a></li>-->
+    <li><a routerLink="/services" routerLinkActive="active" class="ico bi bi-briefcase" (click)="close()" hoverScale>&nbsp; We Do</a></li>
+    <li><a routerLink="/about-us" routerLinkActive="active" class="ico bi bi-person-lines-fill" (click)="close()" hoverScale>&nbsp; About Us</a></li>
+    <li><a routerLink="/contact-us" routerLinkActive="active" class="ico bi bi-envelope-at" (click)="close()" hoverScale>&nbsp; Contact Us</a></li>
+  </ul>
+</nav>

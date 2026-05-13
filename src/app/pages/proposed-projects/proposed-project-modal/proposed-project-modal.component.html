@@ -1,0 +1,84 @@
+<!-- Modal Backdrop -->
+<div
+  class="modal-backdrop"
+  [class.active]="isOpen"
+  (click)="onBackdropClick()"
+  aria-hidden="true"
+></div>
+
+<!-- Modal Container -->
+<div
+  class="modal-container"
+  [class.active]="isOpen"
+  role="dialog"
+  [attr.aria-labelledby]="'modal-title-' + project.id"
+  aria-modal="true"
+>
+  <!-- Modal Header -->
+  <div class="modal-header">
+    <h2 [id]="'modal-title-' + project.id" class="modal-title">
+      {{ project.title }} - Trailer
+    </h2>
+    <button
+      class="close-button"
+      (click)="onClose()"
+      aria-label="Close modal"
+      type="button"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <!-- Video Player -->
+  <div class="video-wrapper">
+    <video
+      #videoPlayer
+      class="video-player"
+      controls
+      controlsList="nodownload"
+      [attr.aria-label]="project.title + ' trailer'"
+    >
+      <source [src]="project.trailerUrl" type="video/mp4" />
+      <p>
+        Your browser does not support HTML5 video. Please use a modern
+        browser.
+      </p>
+    </video>
+  </div>
+
+  <!-- Project Info Section -->
+  <div class="modal-info">
+    <div class="info-grid">
+      <div class="info-block">
+        <h3>Director</h3>
+        <p>{{ project.director }}</p>
+      </div>
+      <div class="info-block">
+        <h3>Lead Cast</h3>
+        <p>{{ project.leadCast }}</p>
+      </div>
+      <div class="info-block">
+        <h3>Genre</h3>
+        <p>{{ project.genre.join(', ') }}</p>
+      </div>
+      <div class="info-block">
+        <h3>Proposed Release</h3>
+        <p>{{ project.proposedRelease }}</p>
+      </div>
+      <div class="info-block">
+        <h3>Budget Range</h3>
+        <p>{{ project.budgetRange }}</p>
+      </div>
+      <div class="info-block">
+        <h3>Trailer Duration</h3>
+        <p>{{ project.trailerDuration }}</p>
+      </div>
+    </div>
+
+    <!-- Full Synopsis -->
+    <div class="synopsis-section">
+      <h3>Synopsis</h3>
+      <p class="full-synopsis">{{ project.synopsis }}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,96 @@
+<app-project-nav></app-project-nav>
+
+<!-- Loading State -->
+<ng-container *ngIf="loading(); else loaded">
+  <div class="loading-container">
+    <p class="text-xl text-white">Loading film details…</p>
+  </div>
+</ng-container>
+
+<ng-template #loaded>
+  <ng-container *ngIf="film(); else notFound">
+    <div class="film-details-page" [@fadeIn]>
+      <!-- Hero Banner -->
+      <div class="hero-banner" [style.background-image]="'linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.7) 100%), url(' + film()!.poster + ')'">
+        <button class="back-btn" (click)="goBack()" aria-label="Go back">
+          ← Back
+        </button>
+      </div>
+
+      <!-- Content Section -->
+      <div class="content-wrapper" [@slideIn]>
+        <div class="film-card">
+          <!-- Left: Poster -->
+          <div class="poster-section">
+            <img 
+              [ngSrc]="film()!.poster"
+              [alt]="film()!.title + ' poster'"
+              width="300"
+              height="450"
+              class="poster-img"
+              priority />
+            <div class="rating-badge">
+              <span class="star">⭐</span>
+              <span class="rating-value">{{ film()!.rating }}</span>
+              <span class="out-of">/10</span>
+            </div>
+          </div>
+
+          <!-- Right: Details -->
+          <div class="details-section">
+            <h1 class="film-title">{{ film()!.title }}</h1>
+            
+            <div class="meta-info" style="display: none;">
+              <div class="meta-item">
+                <span class="label">ID</span>
+                <span class="value">{{ film()!.id }}</span>
+              </div>
+            </div>
+
+            <div class="synopsis-box">
+              <h3>Synopsis</h3>
+              <p class="synopsis-text">{{ film()!.desc }}</p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="actions">
+              <button class="btn btn-primary" (click)="goBack()">
+                <span class="icon">◀</span> Back to Carousel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggested Films -->
+      <div class="suggested-section" *ngIf="suggestedMovies().length > 0">
+        <h2 class="section-title">More Films</h2>
+        <div class="suggested-grid">
+          @for (movie of suggestedMovies(); track movie.id) {
+            <div class="suggested-card" (click)="viewFilmDetails(movie)" [@fadeIn]>
+              <img 
+                [ngSrc]="movie.poster"
+                [alt]="movie.title + ' poster'"
+                width="160"
+                height="240"
+                class="suggested-poster" />
+              <div class="suggested-info">
+                <h4 class="suggested-title">{{ movie.title }}</h4>
+                <div class="suggested-rating">
+                  <span class="star">⭐</span> {{ movie.rating }}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #notFound>
+    <div class="not-found-container">
+      <p class="text-xl text-white">Film not found</p>
+      <button class="btn btn-primary" (click)="goBack()">Return to Home</button>
+    </div>
+  </ng-template>
+</ng-template>
